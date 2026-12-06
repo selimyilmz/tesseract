@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>Status &amp; limits — tesseract</title>
+  <meta name="description" content="Claim discipline for tesseract: technically enforced kernel guarantees today, explicit prototype limitations (security_accepted=false), and the development roadmap.">
+  <meta name="theme-color" content="#F9F7F2">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="tesseract">
+  <meta property="og:title" content="Status &amp; limits — tesseract">
+  <meta property="og:description" content="Claim discipline for tesseract: technically enforced kernel guarantees today, explicit prototype limitations (security_accepted=false), and the development roadmap.">
+  <meta property="og:image" content="https://selimyilmz.github.io/tesseract/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="tesseract — Four walls around every AI agent: Filesystem, Syscalls, Network, and Evidence.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Status &amp; limits — tesseract">
+  <meta name="twitter:description" content="Claim discipline for tesseract: technically enforced kernel guarantees today, explicit prototype limitations (security_accepted=false), and the development roadmap.">
+  <meta name="twitter:image" content="https://selimyilmz.github.io/tesseract/og-card.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28.1,9 28.1,23 16,30 3.9,23 3.9,9' fill='%23F9F7F2'/%3E%3Cpolygon points='3.9,9 16,16 16,30 3.9,23' fill='%23EBE7DF'/%3E%3Cpolygon points='28.1,9 28.1,23 16,30 16,16' fill='%23DFDAD0'/%3E%3Cpolygon points='16,2 28.1,9 28.1,23 16,30 3.9,23 3.9,9' fill='none' stroke='%23161816' stroke-width='2.1' stroke-linejoin='miter'/%3E%3Cpolygon points='16,9.2 21.9,12.6 21.9,19.4 16,22.8 10.1,19.4 10.1,12.6' fill='%23FFFFFF' stroke='%23161816' stroke-width='1.5' stroke-linejoin='miter'/%3E%3Cpolygon points='13.3,17.55 13.3,14.45 16,16 16,19.1' fill='%23B8341C'/%3E%3Cpolygon points='13.3,14.45 16,12.9 18.7,14.45 16,16' fill='%23E66045'/%3E%3Cpolygon points='16,19.1 18.7,17.55 18.7,14.45 16,16' fill='%23932512'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="tesseract-plate.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+            <polygon points="4.7,9.5 16,16 16,29 4.7,22.5" fill="rgba(22, 24, 22, 0.045)" />
+            <polygon points="27.3,9.5 27.3,22.5 16,29 16,16" fill="rgba(22, 24, 22, 0.095)" />
+            <polygon points="16,3 27.3,9.5 27.3,22.5 16,29 4.7,22.5 4.7,9.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="miter" />
+            <line x1="16" y1="3" x2="16" y2="9.6" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="27.3" y1="9.5" x2="21.5" y2="12.8" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="27.3" y1="22.5" x2="21.5" y2="19.2" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="16" y1="29" x2="16" y2="22.4" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="4.7" y1="22.5" x2="10.5" y2="19.2" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="4.7" y1="9.5" x2="10.5" y2="12.8" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <polygon class="brand__core-fill" points="16,9.6 21.5,12.8 21.5,19.2 16,22.4 10.5,19.2 10.5,12.8" fill="var(--paper-bright)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" />
+            <line x1="16" y1="16" x2="21.5" y2="12.8" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
+            <line x1="16" y1="16" x2="10.5" y2="12.8" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
+            <line x1="16" y1="16" x2="16" y2="22.4" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
+            <polygon class="brand__cube" points="13.49,17.45 13.49,14.55 16,16 16,18.9" fill="#7F2B1C" />
+            <polygon class="brand__cube" points="13.49,14.55 16,13.1 18.51,14.55 16,16" fill="#D9634A" />
+            <polygon class="brand__cube" points="16,18.9 18.51,17.45 18.51,14.55 16,16" fill="#702214" />
+          </svg>
+        </span>
+        <span class="brand__name">tesseract</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="how-it-works.html">How it works</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="status.html" aria-current="page">Status &amp; limits</a>
+        <a href="business.html">Business</a>
+        <a href="contact.html">Talk to us</a>
+      </nav>
+
+      <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" hidden>Menu</button>
+    </div>
+
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile sections" hidden>
+      <div class="container">
+        <ul class="mobile-drawer__list">
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="status.html">Status &amp; limits</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="contact.html">Talk to us</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <section class="page-head">
+      <div class="container page-head__inner">
+        <h1 class="page-head__title">Status &amp; limits</h1>
+        <p class="page-head__intro">
+          In security, overpromising is an immediate red flag. We separate <em>what was observed in tests</em> from <em>what is enforced at runtime</em>, and explicitly flag prototype status (<code>security_accepted=false</code>) until all remaining gates close.
+        </p>
+      </div>
+    </section>
+
+    <section class="plate">
+      <div class="container">
+        <div class="attest-grid">
+          <div class="attest-col">
+            <div class="attest-col__eyebrow attest-col__eyebrow--moss">1,265 WSL + 145 Root Tests</div>
+            <h2>Technically enforced</h2>
+            <ul class="attest-list">
+              <li>
+                <span class="mark-ok" aria-hidden="true">&#9632;</span>
+                <span><strong>Separate-UID Privilege Boundary:</strong> Untrusted code runs inside a transient <code>DynamicUser</code> service unit with isolated namespaces; the root supervisor, <code>fanotify</code> file sensor, and evidence store stay outside the worker's UID and mount view.</span>
+              </li>
+              <li>
+                <span class="mark-ok" aria-hidden="true">&#9632;</span>
+                <span><strong>Pinned Read-Only Wolfi Rootfs:</strong> Host <code>/</code> and personal folders are never mounted into the cage. Runtime trees and compiled seccomp BPF binaries are verified against pinned SHA-256 digests before launch.</span>
+              </li>
+              <li>
+                <span class="mark-ok" aria-hidden="true">&#9632;</span>
+                <span><strong>Default-Deny Seccomp (<code>EPERM</code>) &amp; Cgroup v2:</strong> Sealed <code>memfd</code> BPF filters block forbidden syscalls (<code>ptrace</code>, <code>bpf</code>, <code>keyctl</code>, raw sockets, <code>O_NOATIME</code>); systemd cgroup v2 units cap CPU, memory, and tasks.</span>
+              </li>
+              <li>
+                <span class="mark-ok" aria-hidden="true">&#9632;</span>
+                <span><strong>Zero-Leftover Cleanup &amp; Fail-Closed Evidence:</strong> Verified via the G025 20-job stress matrix, 10&times; deterministic repetition, and system-mode 0-leftover checks (7-job fingerprint unchanged); missing telemetry yields an incomplete verdict, never "clean".</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="attest-col">
+            <div class="attest-col__eyebrow attest-col__eyebrow--amber">Prototype: security_accepted=false</div>
+            <h2>What we do not claim</h2>
+            <ul class="attest-list" id="nonClaimsList">
+              <li>
+                <span class="mark-limit" aria-hidden="true">&#9651;</span>
+                <span><strong>Host Kernel 0-Days &amp; WSL2 Dev Boundary:</strong> Linux namespaces share the host kernel, and WSL2 is our development environment rather than a production security boundary. A disposable VM worker (M7) is required before testing unknown third-party packages.</span>
+              </li>
+              <li>
+                <span class="mark-limit" aria-hidden="true">&#9651;</span>
+                <span><strong>Universal Safety Guarantee:</strong> Passing pre-install tests proves observed behavior on defined tasks and a pinned runtime — not an unconditional guarantee that a non-deterministic agent will behave identically on unseen inputs.</span>
+              </li>
+              <li>
+                <span class="mark-limit" aria-hidden="true">&#9651;</span>
+                <span><strong>No Auto-Granted Permissions &amp; Authorized Channels:</strong> Observed behavior never automatically grants runtime permissions. If an operator explicitly authorizes an upstream API, tesseract enforces the gateway boundary and scans for lures, but cannot judge arbitrary prompt semantics alone.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <caption>Development Roadmap &amp; Feature Readiness Matrix (F &#8594; N &#8594; G / P / U / V / M7+)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Scope &amp; Verification Surface</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Phase F: Kernel Cage &amp; Sensor</th>
+                <td>Bubblewrap + pinned Wolfi rootfs, kernel-bounded <code>tmpfs</code>, sealed <code>EPERM</code> seccomp BPF, systemd cgroup v2 units, separate-UID root store, <code>fanotify</code> file &amp; lure sensor, G025 20-job zero-leftover cleanup.</td>
+                <td><span class="stamp stamp--proven">Proven</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Phase N: Sinkhole, HTTPS &amp; IMDS</th>
+                <td>N1–N4 closed (rootfs-isolated service unit, proxy-aware HTTP/HTTPS <code>CONNECT</code> TLS inspection, 1,265 WSL + 145 root tests passing); N6 in progress (in-cage <code>169.254.169.254</code> AWS metadata deception &amp; netlink isolation), followed by N5/N7.</td>
+                <td><span class="stamp stamp--wip">In Progress (N6)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Phase G &amp; Beyond (G / P / U / V / M7+)</th>
+                <td>First full agent test (<code>G</code>), MCP detonation (<code>P</code>), update re-evaluation gate (<code>U</code>), signed attestation locks (<code>V</code>), disposable VM worker for third-party skills (<code>M7</code>), and private enterprise catalogs &amp; SIEM (<code>M8+</code>).</td>
+                <td><span class="stamp stamp--designed">Designed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <div class="container colophon__inner">
+      <div>tesseract &copy; 2026</div>
+      <nav class="colophon__links" aria-label="Footer">
+        <a href="how-it-works.html">How it works</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="status.html">Status &amp; limits</a>
+        <a href="business.html">Business</a>
+        <a href="contact.html">Talk to us</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

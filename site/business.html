@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>Business — tesseract</title>
+  <meta name="description" content="One engine, two gateways: a free local CLI for individual developers and a self-hosted, air-gapped enterprise gatekeeper for regulated teams.">
+  <meta name="theme-color" content="#F9F7F2">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="tesseract">
+  <meta property="og:title" content="Business — tesseract">
+  <meta property="og:description" content="One engine, two gateways: a free local CLI for individual developers and a self-hosted, air-gapped enterprise gatekeeper for regulated teams.">
+  <meta property="og:image" content="https://selimyilmz.github.io/tesseract/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="tesseract — Four walls around every AI agent: Filesystem, Syscalls, Network, and Evidence.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Business — tesseract">
+  <meta name="twitter:description" content="One engine, two gateways: a free local CLI for individual developers and a self-hosted, air-gapped enterprise gatekeeper for regulated teams.">
+  <meta name="twitter:image" content="https://selimyilmz.github.io/tesseract/og-card.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28.1,9 28.1,23 16,30 3.9,23 3.9,9' fill='%23F9F7F2'/%3E%3Cpolygon points='3.9,9 16,16 16,30 3.9,23' fill='%23EBE7DF'/%3E%3Cpolygon points='28.1,9 28.1,23 16,30 16,16' fill='%23DFDAD0'/%3E%3Cpolygon points='16,2 28.1,9 28.1,23 16,30 3.9,23 3.9,9' fill='none' stroke='%23161816' stroke-width='2.1' stroke-linejoin='miter'/%3E%3Cpolygon points='16,9.2 21.9,12.6 21.9,19.4 16,22.8 10.1,19.4 10.1,12.6' fill='%23FFFFFF' stroke='%23161816' stroke-width='1.5' stroke-linejoin='miter'/%3E%3Cpolygon points='13.3,17.55 13.3,14.45 16,16 16,19.1' fill='%23B8341C'/%3E%3Cpolygon points='13.3,14.45 16,12.9 18.7,14.45 16,16' fill='%23E66045'/%3E%3Cpolygon points='16,19.1 18.7,17.55 18.7,14.45 16,16' fill='%23932512'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="tesseract-plate.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+            <polygon points="4.7,9.5 16,16 16,29 4.7,22.5" fill="rgba(22, 24, 22, 0.045)" />
+            <polygon points="27.3,9.5 27.3,22.5 16,29 16,16" fill="rgba(22, 24, 22, 0.095)" />
+            <polygon points="16,3 27.3,9.5 27.3,22.5 16,29 4.7,22.5 4.7,9.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="miter" />
+            <line x1="16" y1="3" x2="16" y2="9.6" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="27.3" y1="9.5" x2="21.5" y2="12.8" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="27.3" y1="22.5" x2="21.5" y2="19.2" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="16" y1="29" x2="16" y2="22.4" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="4.7" y1="22.5" x2="10.5" y2="19.2" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="4.7" y1="9.5" x2="10.5" y2="12.8" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <polygon class="brand__core-fill" points="16,9.6 21.5,12.8 21.5,19.2 16,22.4 10.5,19.2 10.5,12.8" fill="var(--paper-bright)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" />
+            <line x1="16" y1="16" x2="21.5" y2="12.8" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
+            <line x1="16" y1="16" x2="10.5" y2="12.8" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
+            <line x1="16" y1="16" x2="16" y2="22.4" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
+            <polygon class="brand__cube" points="13.49,17.45 13.49,14.55 16,16 16,18.9" fill="#7F2B1C" />
+            <polygon class="brand__cube" points="13.49,14.55 16,13.1 18.51,14.55 16,16" fill="#D9634A" />
+            <polygon class="brand__cube" points="16,18.9 18.51,17.45 18.51,14.55 16,16" fill="#702214" />
+          </svg>
+        </span>
+        <span class="brand__name">tesseract</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="how-it-works.html">How it works</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="status.html">Status &amp; limits</a>
+        <a href="business.html" aria-current="page">Business</a>
+        <a href="contact.html">Talk to us</a>
+      </nav>
+
+      <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" hidden>Menu</button>
+    </div>
+
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile sections" hidden>
+      <div class="container">
+        <ul class="mobile-drawer__list">
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="status.html">Status &amp; limits</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="contact.html">Talk to us</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <section class="page-head">
+      <div class="container page-head__inner">
+        <h1 class="page-head__title">One engine. Two gateways.</h1>
+        <p class="page-head__intro">
+          One kernel containment engine: a free local CLI for individual developers, and a governed, air-gapped enterprise platform for regulated teams.
+        </p>
+      </div>
+    </section>
+
+    <section class="plate">
+      <div class="container">
+        <div class="gateways">
+          <article class="gateway-col">
+            <div>
+              <div class="gateway-col__meta">
+                <span class="gateway-col__eyebrow">Developer Edition</span>
+                <span>Free Local CLI</span>
+              </div>
+              <h2>The Developer Baseline</h2>
+              <p>
+                Individual developers and AI engineers inspect third-party skills locally inside an isolated kernel cage with zero silent telemetry. Opt-in publishing of verified evidence manifests builds a transparent attested registry.
+              </p>
+              <ul class="gateway-list">
+                <li>Free standalone local CLI &amp; report verifier</li>
+                <li>Lightweight bubblewrap + seccomp Linux kernel cage</li>
+                <li>Per-run decoy lures across file, output &amp; network channels</li>
+                <li>Opt-in attested skill registry (roadmap)</li>
+              </ul>
+            </div>
+            <div class="gateway-col__foot">
+              Strategic Value: Developer trust, deterministic verification, and bottom-up adoption.
+            </div>
+          </article>
+
+          <article class="gateway-col gateway-col--featured">
+            <div>
+              <div class="gateway-col__meta">
+                <span class="gateway-col__eyebrow">Enterprise Governance</span>
+                <span>Annual License &middot; Primary Revenue</span>
+              </div>
+              <h2>The Enterprise Gatekeeper</h2>
+              <p>
+                Architected for defense, banking, public sector, and regulated engineering teams deploying autonomous agents on sensitive datasets — fully self-hosted, air-gapped, and governed by explicit approval chains.
+              </p>
+              <ul class="gateway-list">
+                <li>Self-hosted &amp; air-gapped on-prem deployments</li>
+                <li>Private internal agent &amp; skill approval catalogs</li>
+                <li>Local LLM gateway proxy &amp; strict egress mediation</li>
+                <li>Audit-ready hash-chained logs for SOC2 / ISO27001 workflows</li>
+                <li>Role-based approval chains &amp; SIEM event export</li>
+              </ul>
+            </div>
+            <div class="gateway-col__foot">
+              Target Buyers: CISOs, Platform Security Teams, Defense &amp; Financial Compliance Officers.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <div class="container colophon__inner">
+      <div>tesseract &copy; 2026</div>
+      <nav class="colophon__links" aria-label="Footer">
+        <a href="how-it-works.html">How it works</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="status.html">Status &amp; limits</a>
+        <a href="business.html">Business</a>
+        <a href="contact.html">Talk to us</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

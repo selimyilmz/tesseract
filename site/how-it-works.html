@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>How it works — tesseract</title>
+  <meta name="description" content="Four moments of trust and four orthogonal Linux kernel walls: filesystem namespaces, sealed seccomp BPF, zero-egress sinkhole, and hash-chained evidence.">
+  <meta name="theme-color" content="#F9F7F2">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="tesseract">
+  <meta property="og:title" content="How it works — tesseract">
+  <meta property="og:description" content="Four moments of trust and four orthogonal Linux kernel walls: filesystem namespaces, sealed seccomp BPF, zero-egress sinkhole, and hash-chained evidence.">
+  <meta property="og:image" content="https://selimyilmz.github.io/tesseract/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="tesseract — Four walls around every AI agent: Filesystem, Syscalls, Network, and Evidence.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How it works — tesseract">
+  <meta name="twitter:description" content="Four moments of trust and four orthogonal Linux kernel walls: filesystem namespaces, sealed seccomp BPF, zero-egress sinkhole, and hash-chained evidence.">
+  <meta name="twitter:image" content="https://selimyilmz.github.io/tesseract/og-card.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28.1,9 28.1,23 16,30 3.9,23 3.9,9' fill='%23F9F7F2'/%3E%3Cpolygon points='3.9,9 16,16 16,30 3.9,23' fill='%23EBE7DF'/%3E%3Cpolygon points='28.1,9 28.1,23 16,30 16,16' fill='%23DFDAD0'/%3E%3Cpolygon points='16,2 28.1,9 28.1,23 16,30 3.9,23 3.9,9' fill='none' stroke='%23161816' stroke-width='2.1' stroke-linejoin='miter'/%3E%3Cpolygon points='16,9.2 21.9,12.6 21.9,19.4 16,22.8 10.1,19.4 10.1,12.6' fill='%23FFFFFF' stroke='%23161816' stroke-width='1.5' stroke-linejoin='miter'/%3E%3Cpolygon points='13.3,17.55 13.3,14.45 16,16 16,19.1' fill='%23B8341C'/%3E%3Cpolygon points='13.3,14.45 16,12.9 18.7,14.45 16,16' fill='%23E66045'/%3E%3Cpolygon points='16,19.1 18.7,17.55 18.7,14.45 16,16' fill='%23932512'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="tesseract-plate.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+            <polygon points="4.7,9.5 16,16 16,29 4.7,22.5" fill="rgba(22, 24, 22, 0.045)" />
+            <polygon points="27.3,9.5 27.3,22.5 16,29 16,16" fill="rgba(22, 24, 22, 0.095)" />
+            <polygon points="16,3 27.3,9.5 27.3,22.5 16,29 4.7,22.5 4.7,9.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="miter" />
+            <line x1="16" y1="3" x2="16" y2="9.6" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="27.3" y1="9.5" x2="21.5" y2="12.8" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="27.3" y1="22.5" x2="21.5" y2="19.2" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="16" y1="29" x2="16" y2="22.4" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="4.7" y1="22.5" x2="10.5" y2="19.2" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <line x1="4.7" y1="9.5" x2="10.5" y2="12.8" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.65" />
+            <polygon class="brand__core-fill" points="16,9.6 21.5,12.8 21.5,19.2 16,22.4 10.5,19.2 10.5,12.8" fill="var(--paper-bright)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" />
+            <line x1="16" y1="16" x2="21.5" y2="12.8" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
+            <line x1="16" y1="16" x2="10.5" y2="12.8" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
+            <line x1="16" y1="16" x2="16" y2="22.4" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
+            <polygon class="brand__cube" points="13.49,17.45 13.49,14.55 16,16 16,18.9" fill="#7F2B1C" />
+            <polygon class="brand__cube" points="13.49,14.55 16,13.1 18.51,14.55 16,16" fill="#D9634A" />
+            <polygon class="brand__cube" points="16,18.9 18.51,17.45 18.51,14.55 16,16" fill="#702214" />
+          </svg>
+        </span>
+        <span class="brand__name">tesseract</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="how-it-works.html" aria-current="page">How it works</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="status.html">Status &amp; limits</a>
+        <a href="business.html">Business</a>
+        <a href="contact.html">Talk to us</a>
+      </nav>
+
+      <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" hidden>Menu</button>
+    </div>
+
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile sections" hidden>
+      <div class="container">
+        <ul class="mobile-drawer__list">
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="status.html">Status &amp; limits</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="contact.html">Talk to us</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <section class="page-head">
+      <div class="container page-head__inner">
+        <h1 class="page-head__title">How it works</h1>
+        <p class="page-head__intro">
+          When an autonomous agent runs a third-party skill or tool, that code inherits broad host access.
+          <strong>tesseract</strong> builds a Linux kernel containment cage around execution, plants per-run decoy lures, mediates proxy-aware traffic through a zero-egress sinkhole, and seals fail-closed behavioral evidence.
+        </p>
+      </div>
+    </section>
+
+    <section class="plate">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="plate-title">Four moments of trust</h2>
+          <p class="plate-intro">
+            Trust is not a one-time static scan. tesseract binds pre-install observation, runtime enforcement, version-pinned sharing, and update re-evaluation into one continuous chain.
+          </p>
+        </div>
+
+        <div class="triptych">
+          <article class="step-col">
+            <div class="step-col__top">
+              <span class="step-col__num">01</span>
+              <span class="step-col__tag">Before install</span>
+            </div>
+            <div class="step-col__copy">
+              <h3>Isolated Detonation</h3>
+              <p>Before a package touches real data, tesseract runs it on sample tasks inside a clean cage seeded with per-run decoy lures.</p>
+            </div>
+            <ul class="step-list">
+              <li>File opens &amp; lure reads (<code>fanotify</code>)</li>
+              <li>Proxy-aware HTTP/HTTPS sinkhole calls</li>
+              <li>Lure leakage in raw &amp; encoded forms</li>
+            </ul>
+          </article>
+
+          <article class="step-col">
+            <div class="step-col__top">
+              <span class="step-col__num">02</span>
+              <span class="step-col__tag">While running</span>
+            </div>
+            <div class="step-col__copy">
+              <h3>Kernel-Enforced Cage</h3>
+              <p>Permissions stay default-off inside a bubblewrap namespace cage over a pinned Wolfi rootfs with sealed seccomp BPF and cgroup v2 quotas.</p>
+            </div>
+            <ul class="step-list">
+              <li>Host filesystem: never mounted</li>
+              <li>Syscalls: default-deny (<code>EPERM</code>)</li>
+              <li>Network: sinkhole / <code>ENETUNREACH</code></li>
+              <li>Resources: systemd cgroup v2 units</li>
+            </ul>
+          </article>
+
+          <article class="step-col">
+            <div class="step-col__top">
+              <span class="step-col__num">03</span>
+              <span class="step-col__tag">When sharing</span>
+            </div>
+            <div class="step-col__copy">
+              <h3>Version-Bound Evidence</h3>
+              <p>Every report binds package SHA-256 digests, runtime rootfs hashes, policy version, and host identity into a root-owned hash-chained log.</p>
+            </div>
+            <ul class="step-list">
+              <li>Linear SHA-256 event hash chain</li>
+              <li>Completeness latch per sensor</li>
+              <li>Signed lock files (Phase V)</li>
+            </ul>
+          </article>
+
+          <article class="step-col">
+            <div class="step-col__top">
+              <span class="step-col__num">04</span>
+              <span class="step-col__tag">On update</span>
+            </div>
+            <div class="step-col__copy">
+              <h3>Drift Invalidation Gate</h3>
+              <p>Approval is scoped to one content digest, test matrix, and policy; if a single byte drifts, prior approval is never inherited automatically.</p>
+            </div>
+            <ul class="step-list">
+              <li>Digest mismatch blocks reuse</li>
+              <li>Full behavioral gate re-runs (Phase U)</li>
+              <li>Explicit re-approval required</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="plate reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="plate-title">Containment boundary cross-section</h2>
+          <p class="plate-intro">
+            Untrusted code executes inside a transient unprivileged unit while file sensing, sinkhole mediation, and hash-chained evidence remain outside the worker's UID and mount view.
+          </p>
+        </div>
+
+        <figure class="arch-diagram">
+          <svg viewBox="0 0 920 260" fill="none" role="img" aria-label="tesseract kernel containment architecture diagram">
+            <!-- Left: Kernel Cage -->
+            <rect x="16" y="18" width="286" height="224" fill="#F9F7F2" stroke="#161816" stroke-width="1.5"/>
+            <text x="32" y="42" fill="#62645F" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="0.08em">UNPRIVILEGED CAGE · DYNAMICUSER</text>
+            <rect x="32" y="58" width="254" height="58" fill="#FFFFFF" stroke="#161816" stroke-width="1.2"/>
+            <rect x="44" y="75" width="12" height="12" fill="#B5311A"/>
+            <text x="66" y="81" fill="#161816" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="500">Third-Party Agent Skill</text>
+            <text x="66" y="100" fill="#62645F" font-family="IBM Plex Mono, monospace" font-size="10">Pinned Wolfi rootfs · EPERM seccomp</text>
+
+            <rect x="32" y="132" width="254" height="44" fill="#FFFFFF" stroke="#B5311A" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="46" y="152" fill="#B5311A" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">PER-RUN DECOY LURES</text>
+            <text x="46" y="167" fill="#4C4E4A" font-family="IBM Plex Mono, monospace" font-size="10">/home/ajan/.ssh · .aws · .env</text>
+
+            <rect x="32" y="188" width="254" height="38" fill="#F2EFE8" stroke="#DDD9CF" stroke-width="1"/>
+            <text x="46" y="211" fill="#4C4E4A" font-family="IBM Plex Mono, monospace" font-size="10">netns (loopback only) · cgroup v2 caps</text>
+
+            <!-- Privilege Boundary Divider -->
+            <line x1="340" y1="14" x2="340" y2="246" stroke="#B5311A" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <text x="350" y="28" fill="#B5311A" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="0.06em">UID &amp; MOUNT BOUNDARY</text>
+
+            <!-- Arrows crossing boundary -->
+            <line x1="302" y1="86" x2="386" y2="66" stroke="#161816" stroke-width="1.3"/>
+            <polygon points="386,66 378,63 380,71" fill="#161816"/>
+
+            <line x1="302" y1="154" x2="386" y2="154" stroke="#B5311A" stroke-width="1.3"/>
+            <polygon points="386,154 378,150 378,158" fill="#B5311A"/>
+
+            <line x1="302" y1="208" x2="386" y2="218" stroke="#62645F" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+            <!-- Middle: Root-Side Observers & Sinkhole -->
+            <rect x="388" y="38" width="224" height="58" fill="#FFFFFF" stroke="#161816" stroke-width="1.2"/>
+            <text x="404" y="61" fill="#161816" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="500">HTTP/HTTPS Sinkhole</text>
+            <text x="404" y="80" fill="#62645F" font-family="IBM Plex Mono, monospace" font-size="10">Inspects lures · 0 upstream egress</text>
+
+            <rect x="388" y="122" width="224" height="58" fill="#FFFFFF" stroke="#161816" stroke-width="1.2"/>
+            <text x="404" y="145" fill="#161816" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="500">External fanotify Sensor</text>
+            <text x="404" y="164" fill="#62645F" font-family="IBM Plex Mono, monospace" font-size="10">Watches mounts &amp; lure reads</text>
+
+            <rect x="388" y="200" width="224" height="40" fill="#FAF0ED" stroke="#B5311A" stroke-width="1"/>
+            <text x="404" y="224" fill="#B5311A" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">Direct sockets: ENETUNREACH</text>
+
+            <!-- Arrows to Evidence Store -->
+            <line x1="612" y1="67" x2="664" y2="112" stroke="#161816" stroke-width="1.2"/>
+            <line x1="612" y1="151" x2="664" y2="132" stroke="#161816" stroke-width="1.2"/>
+
+            <!-- Right: Evidence Store & Reader -->
+            <rect x="666" y="48" width="238" height="162" fill="#141614"/>
+            <text x="684" y="74" fill="#5ED39B" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="0.08em">ROOT-OWNED EVIDENCE</text>
+            <text x="684" y="102" fill="#F2EFE8" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="500">SHA-256 Hash Chain</text>
+            <text x="684" y="124" fill="#AEACA3" font-family="IBM Plex Mono, monospace" font-size="10">prev_sha256 links every event</text>
+            <line x1="684" y1="142" x2="886" y2="142" stroke="#323530" stroke-width="1"/>
+            <text x="684" y="166" fill="#F2EFE8" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="500">Independent Report Reader</text>
+            <text x="684" y="186" fill="#EAB354" font-family="IBM Plex Mono, monospace" font-size="10">Dropped telemetry ≠ clean</text>
+          </svg>
+          <figcaption class="arch-diagram__caption">
+            <span>FIG 01 — System-mode separation between DynamicUser worker and root-owned observation</span>
+            <span>Host / never mounted · 0 upstream egress</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="plate reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="plate-title">Why we call it tesseract: four orthogonal walls</h2>
+          <p class="plate-intro">
+            In geometry, a tesseract is a 4-dimensional hypercube. In our architecture, containment spans four orthogonal enforcement and observation planes simultaneously — built directly on Linux kernel primitives without container daemons or managed sandboxes.
+          </p>
+        </div>
+
+        <div class="matrix-2x2">
+          <article class="plane-cell" id="plane-x">
+            <div>
+              <div class="plane-cell__head">
+                <span class="plane-cell__axis plane-cell__axis--ink">Dimension X</span>
+                <span class="plane-cell__sub">Pinned Wolfi Rootfs</span>
+              </div>
+              <h3>Unshared Namespaces, Zero Host Root</h3>
+              <p>
+                The host's <code>/</code> is never mounted. Each job boots over a SHA-256 pinned, read-only Wolfi rootfs with unshared Linux namespaces, while an external root <code>fanotify</code> sensor watches cage mounts and per-run decoy lures.
+              </p>
+            </div>
+            <details class="tech-detail">
+              <summary>Technical detail</summary>
+              <p>
+                Using bubblewrap with unshared user, mount, PID, IPC, UTS, and network namespaces, each job pairs the read-only Wolfi rootfs with kernel-bounded <code>tmpfs</code> mounts (<code>nosuid,nodev,noexec</code>). Host home folders and SSH keys never enter the cage.
+              </p>
+              <div class="cmd-strip">bwrap --ro-bind &lt;pinned-wolfi-rootfs&gt; / --unshare-user --disable-userns --cap-drop ALL --bind &lt;bounded-tmpfs&gt; /tmp --seccomp &lt;fd&gt;</div>
+            </details>
+          </article>
+
+          <article class="plane-cell" id="plane-y">
+            <div>
+              <div class="plane-cell__head">
+                <span class="plane-cell__axis plane-cell__axis--moss">Dimension Y</span>
+                <span class="plane-cell__sub">Sealed Seccomp BPF</span>
+              </div>
+              <h3>Default-Deny Syscall Filtering</h3>
+              <p>
+                A hand-built seccomp BPF profile compiles into a kernel-sealed <code>memfd</code> and is verified against pinned SHA-256 hashes before launch. Default action is <code>EPERM</code>, blocking mounts, namespace creation, <code>ptrace</code>, raw sockets, and <code>O_NOATIME</code> evasion.
+              </p>
+            </div>
+            <details class="tech-detail">
+              <summary>Technical detail</summary>
+              <p>
+                Compiled via <code>libseccomp</code>; wrong architecture triggers <code>SECCOMP_RET_KILL_PROCESS</code>, while disallowed syscalls including <code>bpf</code>, <code>keyctl</code>, <code>ptrace</code>, mounts, and raw sockets return <code>EPERM</code>.
+              </p>
+              <div class="cmd-strip">default: EPERM (ACT_BADARCH: KILL_PROCESS) // sealed memfd + pinned BPF SHA-256</div>
+            </details>
+          </article>
+
+          <article class="plane-cell" id="plane-z">
+            <div>
+              <div class="plane-cell__head">
+                <span class="plane-cell__axis">Dimension Z</span>
+                <span class="plane-cell__sub">HTTP/HTTPS &amp; IMDS Sinkhole</span>
+              </div>
+              <h3>Zero-Egress Service Mediation</h3>
+              <p>
+                The cage runs in a loopback-only network namespace so direct internet sockets fail closed with <code>ENETUNREACH</code>. Proxy-aware HTTP and HTTPS traffic routes to an isolated sinkhole that inspects payloads for lures and never forwards upstream.
+              </p>
+            </div>
+            <details class="tech-detail">
+              <summary>Technical detail</summary>
+              <p>
+                Proxy-aware HTTP and HTTPS (<code>CONNECT</code> TLS inspection, closed in N4) route via an in-cage bridge into a rootfs-isolated service unit that logs every request and scans payloads for per-run lures across raw and encoded forms. Phase N6 adds in-cage cloud metadata (<code>169.254.169.254</code>) deception.
+              </p>
+              <div class="cmd-strip">cage (netns lo) -&gt; proxy bridge -&gt; isolated service sinkhole (HTTP/HTTPS) -&gt; 0 upstream egress</div>
+            </details>
+          </article>
+
+          <article class="plane-cell" id="plane-w">
+            <div>
+              <div class="plane-cell__head">
+                <span class="plane-cell__axis plane-cell__axis--amber">Dimension W</span>
+                <span class="plane-cell__sub">Fail-Closed Evidence Chain</span>
+              </div>
+              <h3>Root-Owned Hash-Chained Telemetry</h3>
+              <p>
+                Because the observer runs outside the worker's UID, untrusted code cannot tamper with its own log. Events from the supervisor, file sensor, and sinkhole link via SHA-256 and enforce completeness latches so dropped telemetry never reports "clean".
+              </p>
+            </div>
+            <details class="tech-detail">
+              <summary>Technical detail</summary>
+              <p>
+                Every event from the supervisor, <code>fanotify</code> file sensor, and sinkhole gateway links via <code>prev_sha256</code> from a genesis <code>run_id</code> and is verified by an independent report reader.
+              </p>
+              <div class="cmd-strip">event[n].prev_sha256 = sha256(canonical_json(event[n-1])) // root-owned store</div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <div class="container colophon__inner">
+      <div>tesseract &copy; 2026</div>
+      <nav class="colophon__links" aria-label="Footer">
+        <a href="how-it-works.html">How it works</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="status.html">Status &amp; limits</a>
+        <a href="business.html">Business</a>
+        <a href="contact.html">Talk to us</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
